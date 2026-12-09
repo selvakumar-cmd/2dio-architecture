@@ -1,6 +1,6 @@
-export function BrandMark({ dark = false, className = 'h-9 w-9' }) {
-  const strokeColor = dark ? '#F7F6F2' : '#18181B'
-  const textColor = dark ? '#F7F6F2' : '#18181B'
+export function BrandMark({ dark = false, className = 'h-8 w-8' }) {
+  const strokeColor = dark ? '#F6F4EF' : '#141413'
+  const textColor = dark ? '#F6F4EF' : '#141413'
 
   return (
     <svg
@@ -10,11 +10,10 @@ export function BrandMark({ dark = false, className = 'h-9 w-9' }) {
       aria-hidden="true"
       className={className}
     >
-      {/* Open architectural arc matching 2Dio's circular signature mark */}
       <path
         d="M36.8 14.5A17.5 17.5 0 1 0 38.5 26.5"
-        stroke="#9A5B3A"
-        strokeWidth="1.75"
+        stroke="#8E5434"
+        strokeWidth="1.4"
         strokeLinecap="round"
       />
       <text
@@ -22,14 +21,14 @@ export function BrandMark({ dark = false, className = 'h-9 w-9' }) {
         y="25.5"
         textAnchor="middle"
         fill={textColor}
-        fontFamily="Instrument Sans, Plus Jakarta Sans, sans-serif"
-        fontSize="12.5"
-        fontWeight="600"
+        fontFamily="Cormorant Garamond, Georgia, serif"
+        fontSize="13.5"
+        fontWeight="500"
         letterSpacing="-0.02em"
       >
         2dio
       </text>
-      <circle cx="38.5" cy="21" r="1.3" fill={strokeColor} opacity="0.5" />
+      <circle cx="38.5" cy="21" r="1.15" fill={strokeColor} opacity="0.45" />
     </svg>
   )
 }

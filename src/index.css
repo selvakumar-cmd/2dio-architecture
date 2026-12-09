@@ -1,80 +1,79 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #F7F6F2;
+  --color-canvas: #F6F4EF;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #EFECE5;
-  --color-ink: #18181B;
-  --color-ink-muted: #52525B;
-  --color-ink-subtle: #71717A;
-  --color-stone: #E4E2DC;
-  --color-bronze: #9A5B3A;
-  --color-bronze-dark: #7E482C;
+  --color-surface-warm: #EDEAE2;
+  --color-ink: #141413;
+  --color-ink-muted: #575652;
+  --color-ink-subtle: #7B7973;
+  --color-hairline: #DEDAD0;
+  --color-bronze: #8E5434;
+  --color-bronze-deep: #6E3F25;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #F7F6F2;
-    color: #18181B;
+    background-color: #F6F4EF;
+    color: #141413;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+  .font-editorial {
+    font-family: var(--font-serif);
   }
 }
 
-/* Custom editorial range slider */
+/* Understated bespoke slider */
 input[type="range"].arch-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 2px;
-  background: #E4E2DC;
+  height: 1px;
+  background: #CFCAC0;
   outline: none;
-  border-radius: 999px;
 }
 
 input[type="range"].arch-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #9A5B3A;
-  border: 2px solid #F7F6F2;
-  box-shadow: 0 1px 4px rgba(24, 24, 27, 0.25);
+  background: #141413;
+  border: 3px solid #F6F4EF;
+  box-shadow: 0 0 0 1px #141413;
   cursor: pointer;
-  transition: transform 150ms ease, background-color 150ms ease;
+  transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 input[type="range"].arch-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  background: #7E482C;
+  transform: scale(1.15);
+  background: #8E5434;
+  box-shadow: 0 0 0 1px #8E5434;
 }
 
 input[type="range"].arch-slider::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #9A5B3A;
-  border: 2px solid #F7F6F2;
-  box-shadow: 0 1px 4px rgba(24, 24, 27, 0.25);
+  background: #141413;
+  border: 3px solid #F6F4EF;
+  box-shadow: 0 0 0 1px #141413;
   cursor: pointer;
-  transition: transform 150ms ease, background-color 150ms ease;
+  transition: transform 180ms ease, background-color 180ms ease;
 }
 
-@keyframes fadeSlideUp {
+@keyframes gentleReveal {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -83,13 +82,13 @@ input[type="range"].arch-slider::-moz-range-thumb {
 }
 
 .animate-fade-slide-up {
-  animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: gentleReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes drawerEnter {
+@keyframes drawerSlide {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(28px);
   }
   to {
     opacity: 1;
@@ -98,5 +97,5 @@ input[type="range"].arch-slider::-moz-range-thumb {
 }
 
 .animate-drawer-enter {
-  animation: drawerEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: drawerSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

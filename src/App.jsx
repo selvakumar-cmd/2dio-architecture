@@ -44,7 +44,7 @@ export default function App() {
   )
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#18181B]">
+    <div className="min-h-screen bg-[#F6F4EF] text-[#141413]">
       <Header onStartBrief={() => scrollToSection('#consultation')} />
 
       <main>

@@ -9,13 +9,7 @@ import {
   Check,
   Copy,
   Download,
-  Calendar,
-  Clock,
-  MapPin,
-  Video,
-  Footprints,
   RotateCcw,
-  Sparkles,
 } from 'lucide-react'
 import {
   TYPOLOGY_OPTIONS,
@@ -35,11 +29,11 @@ const ICON_MAP = {
 }
 
 const REGION_SUGGESTIONS = [
-  'LS1 • Leeds, West Yorkshire',
-  'E2 • Shoreditch, London',
-  'M20 • Didsbury, Manchester',
-  'LU1 • Luton, Home Counties',
-  'BA1 • Bath & Cotswolds',
+  'LS1 · Leeds, West Yorkshire',
+  'E2 · Shoreditch, London',
+  'M20 · Didsbury, Manchester',
+  'LU1 · Luton, Home Counties',
+  'BA1 · Bath & Cotswolds',
 ]
 
 function getUpcomingWeekdays(count = 5) {
@@ -87,7 +81,6 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
     notes: '',
   })
 
-  // Pre-fill when triggered from Case Study Drawer
   useEffect(() => {
     if (!prefilledProject) return
     setFormData((prev) => ({
@@ -101,7 +94,6 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
     setErrors({})
   }, [prefilledProject])
 
-  // Pre-fill when triggered from Services & Fee Guide
   useEffect(() => {
     if (!prefilledPackage) return
     setFormData((prev) => ({
@@ -110,7 +102,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
       services: prev.services.includes(prefilledPackage.serviceFocus)
         ? prev.services
         : [prefilledPackage.serviceFocus, ...prev.services],
-      referenceLabel: `${prefilledPackage.title} Package (From ${prefilledPackage.priceFrom})`,
+      referenceLabel: `${prefilledPackage.title} (${prefilledPackage.priceFrom})`,
     }))
     setSubmittedRef(null)
     setCurrentStep(1)
@@ -142,7 +134,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
   const validateStep2 = () => {
     const nextErrors = {}
     if (!formData.location.trim()) {
-      nextErrors.location = 'Please enter a UK postcode, town, or borough.'
+      nextErrors.location = 'Please specify a UK postcode, town, or borough.'
     }
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
@@ -157,7 +149,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
       nextErrors.email = 'Please enter a valid email address.'
     }
     if (!formData.preferredDate) {
-      nextErrors.preferredDate = 'Please choose a preferred date.'
+      nextErrors.preferredDate = 'Please select a preferred date.'
     }
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
@@ -204,7 +196,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
       'PROJECT PARAMETERS',
       '------------------',
       `Typology:           ${formData.typology}`,
-      `Service Scope:      ${formData.services.join(', ')}`,
+      `Deliverables:       ${formData.services.join(', ')}`,
       formData.referenceLabel ? `Selected Ref:       ${formData.referenceLabel}` : null,
       `UK Location:        ${formData.location || 'Not specified'}`,
       `Approx. Floor Area: ${formattedArea}`,
@@ -270,35 +262,37 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
   }
 
   const stepMeta = [
-    { num: 1, label: 'Typology & Services' },
-    { num: 2, label: 'Scope, Location & Timeline' },
-    { num: 3, label: 'Consultation & Summary' },
+    { num: 1, roman: 'I', label: 'Commission & Scope' },
+    { num: 2, roman: 'II', label: 'Site & Investment' },
+    { num: 3, roman: 'III', label: 'Dossier & Appointment' },
   ]
 
   return (
-    <section id="consultation" className="border-b border-[#E4E2DC] bg-[#EFECE5]/60 py-16 sm:py-24">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        {/* Section Intro */}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-mono text-[11px] font-medium tracking-[0.22em] text-[#9A5B3A] uppercase">
-              03 / Interactive Consultation Flow
+    <section id="consultation" className="border-b border-[#DEDAD0] bg-[#EDEAE2]/55 py-20 sm:py-28">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+        {/* Editorial Intro */}
+        <div className="grid gap-6 pb-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="text-[10px] font-medium tracking-[0.26em] text-[#8E5434] uppercase">
+              Client Consultation Flow
             </p>
-            <h2 className="mt-2.5 font-display text-3xl font-normal tracking-[-0.02em] text-[#18181B] sm:text-4xl">
-              Shape your project brief in three steps.
+            <h2 className="mt-3 font-editorial text-3xl font-light tracking-[-0.015em] text-[#141413] sm:text-5xl">
+              Prepare your architectural <em className="italic">project brief.</em>
             </h2>
           </div>
 
-          <p className="max-w-md text-xs leading-relaxed text-[#52525B] sm:text-sm">
-            Configure your typology, planning scope, UK location, and budget to receive an instant
-            brief summary and book a free consultation with a 24-hour response guarantee.
-          </p>
+          <div className="lg:col-span-5">
+            <p className="text-[14px] font-light leading-[1.7] text-[#575652]">
+              Configure your commission typology, UK site location, scale, and target budget to
+              generate a bespoke brief dossier and reserve time with our team.
+            </p>
+          </div>
         </div>
 
-        {/* Main Interactive Builder Frame */}
-        <div className="mt-10 border border-[#E4E2DC] bg-[#F7F6F2] shadow-[0_14px_45px_rgba(24,24,27,0.05)]">
-          {/* Step Progress Bar */}
-          <div className="grid grid-cols-1 divide-y divide-[#E4E2DC] border-b border-[#E4E2DC] bg-white/85 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {/* Bespoke Architectural Dossier Container */}
+        <div className="border border-[#DEDAD0] bg-[#F6F4EF]">
+          {/* Step Navigation Header */}
+          <div className="grid grid-cols-1 divide-y divide-[#DEDAD0] border-b border-[#DEDAD0] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {stepMeta.map((step) => {
               const isCurrent = !submittedRef && currentStep === step.num
               const isCompleted = submittedRef !== null || currentStep > step.num
@@ -308,99 +302,93 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                   type="button"
                   disabled={Boolean(submittedRef)}
                   onClick={() => handleGoToStep(step.num)}
-                  className={`flex items-center justify-between px-5 py-4 text-left transition-colors sm:px-6 ${
+                  className={`flex items-center justify-between px-6 py-5 text-left transition-colors sm:px-8 ${
                     isCurrent
-                      ? 'bg-[#F7F6F2] border-b-2 border-b-[#9A5B3A] sm:border-b-0 sm:shadow-[inset_0_-2px_0_#9A5B3A]'
+                      ? 'bg-[#FFFFFF] border-b-2 border-b-[#8E5434] sm:border-b-0 sm:shadow-[inset_0_-2px_0_#8E5434]'
                       : isCompleted
-                      ? 'hover:bg-[#F7F6F2]/70 cursor-pointer'
-                      : 'opacity-60 cursor-default'
+                      ? 'bg-[#F6F4EF] hover:bg-white/60 cursor-pointer'
+                      : 'opacity-55 cursor-default'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-baseline gap-3.5">
                     <span
-                      className={`inline-flex h-7 w-7 items-center justify-center border font-mono text-[11px] font-medium transition-colors ${
-                        isCurrent
-                          ? 'border-[#9A5B3A] bg-[#9A5B3A] text-white'
-                          : isCompleted
-                          ? 'border-[#18181B] bg-[#18181B] text-[#F7F6F2]'
-                          : 'border-[#E4E2DC] bg-white text-[#71717A]'
+                      className={`font-editorial text-xl italic ${
+                        isCurrent ? 'text-[#8E5434]' : 'text-[#141413]'
                       }`}
                     >
-                      {isCompleted ? <Check className="h-3.5 w-3.5" /> : `0${step.num}`}
+                      {step.roman}.
                     </span>
                     <div>
-                      <p className="font-mono text-[10px] tracking-[0.16em] text-[#71717A] uppercase">
-                        Step 0{step.num}
+                      <p className="text-[10px] tracking-[0.18em] text-[#7B7973] uppercase">
+                        Stage 0{step.num}
                       </p>
-                      <p className="text-xs font-medium text-[#18181B] sm:text-sm">{step.label}</p>
+                      <p className="mt-0.5 text-xs font-medium tracking-[0.04em] text-[#141413] sm:text-sm">
+                        {step.label}
+                      </p>
                     </div>
                   </div>
+                  {isCompleted && <Check className="h-3.5 w-3.5 text-[#8E5434]" />}
                 </button>
               )
             })}
           </div>
 
-          {/* Prefill Notice Banner */}
+          {/* Prefill Notice */}
           {formData.referenceLabel && !submittedRef && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E2DC] bg-[#9A5B3A]/10 px-5 py-3 sm:px-8">
-              <div className="flex items-center gap-2 text-xs text-[#18181B]">
-                <Sparkles className="h-3.5 w-3.5 text-[#9A5B3A]" />
-                <span>
-                  Pre-filled from <strong>{formData.referenceLabel}</strong> — typology set to{' '}
-                  <strong>{formData.typology}</strong>.
-                </span>
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDAD0] bg-[#FFFFFF] px-6 py-3.5 sm:px-8">
+              <p className="text-xs text-[#575652]">
+                Brief pre-configured from{' '}
+                <span className="font-medium text-[#141413]">{formData.referenceLabel}</span> —{' '}
+                typology set to{' '}
+                <span className="font-medium text-[#8E5434]">{formData.typology}</span>.
+              </p>
               <button
                 type="button"
                 onClick={() => {
                   updateField('referenceLabel', '')
                   if (onClearPrefill) onClearPrefill()
                 }}
-                className="font-mono text-[10px] tracking-[0.14em] text-[#9A5B3A] uppercase underline underline-offset-4 hover:text-[#7E482C] cursor-pointer"
+                className="text-[10px] tracking-[0.18em] text-[#7B7973] uppercase underline underline-offset-4 hover:text-[#141413] cursor-pointer"
               >
                 Clear Reference
               </button>
             </div>
           )}
 
-          {/* Body Content */}
-          <div className="p-6 sm:p-8 lg:p-10">
-            {/* CONFIRMATION STATE */}
+          {/* Body */}
+          <div className="p-6 sm:p-10 lg:p-12">
             {submittedRef ? (
               <div className="animate-fade-slide-up">
-                <div className="flex flex-col gap-6 border border-[#9A5B3A]/40 bg-white p-6 sm:p-8 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="max-w-xl">
-                    <div className="inline-flex items-center gap-2 border border-[#9A5B3A]/30 bg-[#9A5B3A]/10 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.16em] text-[#9A5B3A] uppercase">
-                      <Check className="h-3.5 w-3.5" />
-                      <span>Consultation Request Confirmed</span>
-                    </div>
-
-                    <h3 className="mt-4 font-display text-2xl font-normal tracking-[-0.02em] text-[#18181B] sm:text-3xl">
-                      Thank you, {formData.name}. Your brief is logged.
+                <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+                  <div className="lg:col-span-7">
+                    <p className="text-[10px] font-medium tracking-[0.24em] text-[#8E5434] uppercase">
+                      Brief Logged · Reference {submittedRef}
+                    </p>
+                    <h3 className="mt-3 font-editorial text-3xl font-light text-[#141413] sm:text-4xl">
+                      Thank you, {formData.name}. Your consultation is provisionally reserved.
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#52525B]">
-                      A senior consultant at 2Dio Architecture will respond within 24 hours for
-                      your provisional{' '}
-                      <strong className="font-medium text-[#18181B]">
+                    <p className="mt-4 text-sm font-light leading-[1.75] text-[#575652]">
+                      A senior consultant at 2Dio Architecture will respond within 24 hours ahead of
+                      your{' '}
+                      <span className="font-medium text-[#141413]">
                         {formData.consultationType}
-                      </strong>{' '}
-                      on{' '}
-                      <strong className="font-medium text-[#18181B]">
+                      </span>{' '}
+                      requested for{' '}
+                      <span className="font-medium text-[#141413]">
                         {formatDateDisplay(formData.preferredDate)} at {formData.preferredTime}
-                      </strong>
-                      . Summary prepared for{' '}
-                      <span className="underline decoration-[#E4E2DC] underline-offset-4">
+                      </span>
+                      . Dossier copy prepared for{' '}
+                      <span className="underline decoration-[#DEDAD0] underline-offset-4">
                         {formData.email}
                       </span>
                       .
                     </p>
 
-                    {/* Action Buttons */}
-                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
                       <button
                         type="button"
                         onClick={handleCopyBrief}
-                        className="inline-flex items-center gap-2 border border-[#18181B] bg-[#18181B] px-4 py-2.5 text-xs font-medium tracking-[0.14em] text-[#F7F6F2] uppercase transition-colors hover:bg-[#9A5B3A] hover:border-[#9A5B3A] cursor-pointer"
+                        className="inline-flex items-center gap-2 bg-[#141413] px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-[#F6F4EF] uppercase transition-colors hover:bg-[#8E5434] cursor-pointer"
                       >
                         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                         <span>{copied ? 'Brief Copied' : 'Copy Brief'}</span>
@@ -409,100 +397,86 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                       <button
                         type="button"
                         onClick={handleDownloadBrief}
-                        className="inline-flex items-center gap-2 border border-[#E4E2DC] bg-[#F7F6F2] px-4 py-2.5 text-xs font-medium tracking-[0.14em] text-[#18181B] uppercase transition-colors hover:border-[#18181B] cursor-pointer"
+                        className="inline-flex items-center gap-2 border border-[#141413] bg-transparent px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-[#141413] uppercase transition-colors hover:bg-[#141413] hover:text-[#F6F4EF] cursor-pointer"
                       >
-                        <Download className="h-3.5 w-3.5 text-[#9A5B3A]" />
+                        <Download className="h-3.5 w-3.5" />
                         <span>Download Brief (.txt)</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="inline-flex items-center gap-1.5 px-3 py-2.5 font-mono text-[11px] tracking-[0.12em] text-[#71717A] uppercase transition-colors hover:text-[#18181B] cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2 py-2 text-[11px] tracking-[0.16em] text-[#7B7973] uppercase transition-colors hover:text-[#141413] cursor-pointer"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
-                        <span>Start New Brief</span>
+                        <span>Start Another Brief</span>
                       </button>
                     </div>
                   </div>
 
-                  {/* Confirmation Dossier Summary */}
-                  <div className="w-full shrink-0 border border-[#E4E2DC] bg-[#F7F6F2] p-5 lg:w-96">
-                    <div className="flex items-center justify-between border-b border-[#E4E2DC] pb-3">
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#71717A] uppercase">
-                        Brief Reference
+                  {/* Confirmation Dossier Card */}
+                  <div className="border border-[#DEDAD0] bg-white p-7 lg:col-span-5">
+                    <div className="flex items-baseline justify-between border-b border-[#DEDAD0] pb-4">
+                      <span className="text-[10px] tracking-[0.2em] text-[#7B7973] uppercase">
+                        Commission Summary
                       </span>
-                      <span className="font-mono text-xs font-medium text-[#9A5B3A]">
+                      <span className="text-xs font-medium tracking-[0.1em] text-[#8E5434]">
                         {submittedRef}
                       </span>
                     </div>
 
-                    <dl className="mt-4 space-y-2.5 text-xs">
-                      <div className="flex justify-between gap-4">
-                        <dt className="text-[#71717A]">Typology</dt>
-                        <dd className="text-right font-medium text-[#18181B]">
+                    <dl className="mt-5 space-y-3 text-xs">
+                      <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/50 pb-2.5">
+                        <dt className="text-[#7B7973]">Typology</dt>
+                        <dd className="text-right font-medium text-[#141413]">
                           {formData.typology}
                         </dd>
                       </div>
-                      <div className="flex justify-between gap-4">
-                        <dt className="text-[#71717A]">Services</dt>
-                        <dd className="text-right font-medium text-[#18181B]">
+                      <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/50 pb-2.5">
+                        <dt className="text-[#7B7973]">Deliverables</dt>
+                        <dd className="text-right font-medium text-[#141413]">
                           {formData.services.join(', ')}
                         </dd>
                       </div>
-                      <div className="flex justify-between gap-4">
-                        <dt className="text-[#71717A]">UK Location</dt>
-                        <dd className="text-right font-medium text-[#18181B]">
+                      <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/50 pb-2.5">
+                        <dt className="text-[#7B7973]">Location</dt>
+                        <dd className="text-right font-medium text-[#141413]">
                           {formData.location}
                         </dd>
                       </div>
-                      <div className="flex justify-between gap-4">
-                        <dt className="text-[#71717A]">Approx. Area</dt>
-                        <dd className="text-right font-medium text-[#18181B]">{formattedArea}</dd>
+                      <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/50 pb-2.5">
+                        <dt className="text-[#7B7973]">Floor Area</dt>
+                        <dd className="text-right font-medium text-[#141413]">{formattedArea}</dd>
+                      </div>
+                      <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/50 pb-2.5">
+                        <dt className="text-[#7B7973]">Budget</dt>
+                        <dd className="text-right font-medium text-[#141413]">{formData.budget}</dd>
                       </div>
                       <div className="flex justify-between gap-4">
-                        <dt className="text-[#71717A]">Target Budget</dt>
-                        <dd className="text-right font-medium text-[#18181B]">{formData.budget}</dd>
-                      </div>
-                      <div className="flex justify-between gap-4">
-                        <dt className="text-[#71717A]">Start Window</dt>
-                        <dd className="text-right font-medium text-[#18181B]">
+                        <dt className="text-[#7B7973]">Timeline</dt>
+                        <dd className="text-right font-medium text-[#141413]">
                           {formData.startWindow}
                         </dd>
                       </div>
-                      {formData.referenceLabel && (
-                        <div className="flex justify-between gap-4">
-                          <dt className="text-[#71717A]">Reference</dt>
-                          <dd className="text-right font-medium text-[#9A5B3A]">
-                            {formData.referenceLabel}
-                          </dd>
-                        </div>
-                      )}
                     </dl>
                   </div>
                 </div>
               </div>
             ) : (
               <>
-                {/* STEP 1: PROJECT TYPOLOGY & SERVICE FOCUS */}
+                {/* STEP 1 */}
                 {currentStep === 1 && (
                   <div className="animate-fade-slide-up">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                      <div>
-                        <h3 className="font-display text-xl font-normal text-[#18181B] sm:text-2xl">
-                          Select your primary project typology &amp; required services
-                        </h3>
-                        <p className="mt-1 text-xs text-[#52525B] sm:text-sm">
-                          Choose the commission type and highlight the planning or design deliverables
-                          you need.
-                        </p>
-                      </div>
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#71717A] uppercase">
-                        1 of 3 • Classification
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h3 className="font-editorial text-2xl font-normal text-[#141413] sm:text-3xl">
+                        Select project typology &amp; architectural deliverables
+                      </h3>
+                      <span className="text-[10px] tracking-[0.2em] text-[#7B7973] uppercase">
+                        Stage I of III
                       </span>
                     </div>
 
-                    <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                       {TYPOLOGY_OPTIONS.map((option) => {
                         const IconComponent = ICON_MAP[option.icon] || Home
                         const selected = formData.typology === option.id
@@ -511,44 +485,35 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                             key={option.id}
                             type="button"
                             onClick={() => updateField('typology', option.id)}
-                            className={`group relative flex flex-col justify-between border p-5 text-left transition-all duration-200 cursor-pointer ${
+                            className={`group flex flex-col justify-between border p-6 text-left transition-all duration-300 cursor-pointer ${
                               selected
-                                ? 'border-[#9A5B3A] bg-white shadow-[0_8px_28px_rgba(154,91,58,0.1)]'
-                                : 'border-[#E4E2DC] bg-white/65 hover:border-[#18181B]/40 hover:bg-white'
+                                ? 'border-[#141413] bg-white'
+                                : 'border-[#DEDAD0] bg-white/45 hover:border-[#141413]/45 hover:bg-white'
                             }`}
                           >
                             <div>
                               <div className="flex items-center justify-between">
-                                <span
-                                  className={`inline-flex h-10 w-10 items-center justify-center border transition-colors ${
-                                    selected
-                                      ? 'border-[#9A5B3A] bg-[#9A5B3A] text-white'
-                                      : 'border-[#E4E2DC] bg-[#F7F6F2] text-[#18181B] group-hover:border-[#18181B]/30'
+                                <IconComponent
+                                  className={`h-4 w-4 transition-colors ${
+                                    selected ? 'text-[#8E5434]' : 'text-[#575652]'
                                   }`}
-                                >
-                                  <IconComponent className="h-4 w-4" />
-                                </span>
-
+                                />
                                 <span
-                                  className={`inline-flex h-5 w-5 items-center justify-center rounded-full border transition-colors ${
-                                    selected
-                                      ? 'border-[#9A5B3A] bg-[#9A5B3A] text-white'
-                                      : 'border-[#E4E2DC] bg-transparent'
+                                  className={`h-2 w-2 rounded-full transition-colors ${
+                                    selected ? 'bg-[#8E5434]' : 'bg-[#DEDAD0]'
                                   }`}
-                                >
-                                  {selected && <Check className="h-3 w-3" />}
-                                </span>
+                                />
                               </div>
 
-                              <h4 className="mt-5 font-display text-base font-medium text-[#18181B]">
+                              <h4 className="mt-6 font-editorial text-xl font-normal text-[#141413]">
                                 {option.title}
                               </h4>
-                              <p className="mt-1.5 text-xs leading-relaxed text-[#52525B]">
+                              <p className="mt-2 text-xs font-light leading-relaxed text-[#575652]">
                                 {option.subtitle}
                               </p>
                             </div>
 
-                            <p className="mt-6 border-t border-[#E4E2DC] pt-3 font-mono text-[10px] tracking-[0.12em] text-[#71717A] uppercase">
+                            <p className="mt-6 border-t border-[#DEDAD0] pt-3.5 text-[10px] tracking-[0.14em] text-[#7B7973] uppercase">
                               {option.stageHint}
                             </p>
                           </button>
@@ -556,17 +521,17 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                       })}
                     </div>
 
-                    {/* Multi-Select 2Dio Service Focus Pills */}
-                    <div className="mt-7 border border-[#E4E2DC] bg-white/80 p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-medium tracking-[0.16em] text-[#18181B] uppercase">
-                          Deliverables Needed (Select one or more)
+                    {/* Deliverable Focus Selector */}
+                    <div className="mt-8 border-t border-[#DEDAD0] pt-7">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase">
+                          Deliverables Required
                         </span>
-                        <span className="font-mono text-[10px] text-[#9A5B3A]">
-                          Includes complimentary 3D visual with Planning submissions
+                        <span className="font-editorial text-sm italic text-[#8E5434]">
+                          Complimentary 3D room visual included with residential planning
                         </span>
                       </div>
-                      <div className="mt-3.5 flex flex-wrap gap-2">
+                      <div className="mt-4 flex flex-wrap gap-2.5">
                         {SERVICE_FOCUS_TAGS.map((tag) => {
                           const active = formData.services.includes(tag)
                           return (
@@ -574,13 +539,13 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                               key={tag}
                               type="button"
                               onClick={() => toggleService(tag)}
-                              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                              className={`inline-flex items-center gap-2 border px-4 py-2 text-xs transition-colors cursor-pointer ${
                                 active
-                                  ? 'border-[#18181B] bg-[#18181B] text-[#F7F6F2]'
-                                  : 'border-[#E4E2DC] bg-[#F7F6F2] text-[#52525B] hover:border-[#18181B]/40'
+                                  ? 'border-[#141413] bg-[#141413] text-[#F6F4EF]'
+                                  : 'border-[#DEDAD0] bg-white/70 text-[#575652] hover:border-[#141413]/50'
                               }`}
                             >
-                              {active && <Check className="h-3 w-3 text-[#9A5B3A]" />}
+                              {active && <Check className="h-3 w-3 text-[#8E5434]" />}
                               <span>{tag}</span>
                             </button>
                           )
@@ -588,76 +553,67 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                       </div>
                     </div>
 
-                    <div className="mt-8 flex justify-end border-t border-[#E4E2DC] pt-6">
+                    <div className="mt-10 flex justify-end border-t border-[#DEDAD0] pt-7">
                       <button
                         type="button"
                         onClick={() => setCurrentStep(2)}
-                        className="inline-flex items-center gap-2 bg-[#18181B] px-6 py-3 text-xs font-medium tracking-[0.14em] text-[#F7F6F2] uppercase transition-colors hover:bg-[#9A5B3A] cursor-pointer"
+                        className="inline-flex items-center gap-2.5 bg-[#141413] px-7 py-3.5 text-[11px] font-medium tracking-[0.18em] text-[#F6F4EF] uppercase transition-colors hover:bg-[#8E5434] cursor-pointer"
                       >
-                        <span>Continue to Scope &amp; Location</span>
+                        <span>Continue to Site &amp; Scope</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
                 )}
 
-                {/* STEP 2: SCOPE, LOCATION & TIMELINE */}
+                {/* STEP 2 */}
                 {currentStep === 2 && (
                   <div className="animate-fade-slide-up">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                      <div>
-                        <h3 className="font-display text-xl font-normal text-[#18181B] sm:text-2xl">
-                          Site location, scale &amp; investment parameters
-                        </h3>
-                        <p className="mt-1 text-xs text-[#52525B] sm:text-sm">
-                          We service Leeds, London, Luton, Manchester, and local authorities across the
-                          entire UK.
-                        </p>
-                      </div>
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#71717A] uppercase">
-                        2 of 3 • Project Scope
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h3 className="font-editorial text-2xl font-normal text-[#141413] sm:text-3xl">
+                        Define site location, approximate area &amp; budget
+                      </h3>
+                      <span className="text-[10px] tracking-[0.2em] text-[#7B7973] uppercase">
+                        Stage II of III
                       </span>
                     </div>
 
-                    <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2">
-                      {/* Left Column: Location & Floor Area */}
-                      <div className="space-y-7">
-                        {/* UK Postcode / Region */}
+                    <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+                      {/* Left Column */}
+                      <div className="space-y-8">
                         <div>
                           <label
                             htmlFor="uk-location"
-                            className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                            className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                           >
-                            <MapPin className="h-3.5 w-3.5 text-[#9A5B3A]" />
-                            <span>UK Postcode or Region</span>
+                            UK Postcode or Region
                           </label>
                           <input
                             id="uk-location"
                             type="text"
                             value={formData.location}
                             onChange={(e) => updateField('location', e.target.value)}
-                            placeholder="e.g., LS1 / Leeds, or E2 / London"
-                            className={`mt-2.5 w-full border bg-white px-4 py-3 text-sm text-[#18181B] placeholder:text-[#71717A]/70 focus:outline-none transition-colors ${
+                            placeholder="e.g., LS1 · Leeds, or E2 · London"
+                            className={`mt-3 w-full border-b bg-transparent px-0 py-3 text-base text-[#141413] placeholder:text-[#7B7973]/60 focus:outline-none transition-colors ${
                               errors.location
-                                ? 'border-red-600 focus:border-red-600'
-                                : 'border-[#E4E2DC] focus:border-[#9A5B3A]'
+                                ? 'border-red-600'
+                                : 'border-[#CFCAC0] focus:border-[#141413]'
                             }`}
                           />
                           {errors.location && (
-                            <p className="mt-1.5 text-xs text-red-600">{errors.location}</p>
+                            <p className="mt-2 text-xs text-red-600">{errors.location}</p>
                           )}
 
-                          {/* Quick Location Chips */}
-                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          <div className="mt-3.5 flex flex-wrap gap-2">
                             {REGION_SUGGESTIONS.map((region) => (
                               <button
                                 key={region}
                                 type="button"
                                 onClick={() => updateField('location', region)}
-                                className={`border px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] transition-colors cursor-pointer ${
+                                className={`border px-2.5 py-1 text-[10px] tracking-[0.1em] transition-colors cursor-pointer ${
                                   formData.location === region
-                                    ? 'border-[#9A5B3A] bg-[#9A5B3A]/10 text-[#9A5B3A]'
-                                    : 'border-[#E4E2DC] bg-white/75 text-[#52525B] hover:border-[#18181B]/40'
+                                    ? 'border-[#141413] bg-[#141413] text-[#F6F4EF]'
+                                    : 'border-[#DEDAD0] bg-white/60 text-[#575652] hover:border-[#141413]/40'
                                 }`}
                               >
                                 {region}
@@ -666,21 +622,20 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                           </div>
                         </div>
 
-                        {/* Approximate Floor Area Slider */}
-                        <div className="border border-[#E4E2DC] bg-white p-5">
+                        <div className="border border-[#DEDAD0] bg-white p-6">
                           <div className="flex items-baseline justify-between">
                             <label
                               htmlFor="floor-area-slider"
-                              className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                              className="text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                             >
                               Approximate Floor Area
                             </label>
-                            <span className="font-display text-2xl font-medium tracking-tight text-[#9A5B3A]">
+                            <span className="font-editorial text-3xl text-[#8E5434]">
                               {formattedArea}
                             </span>
                           </div>
 
-                          <div className="mt-5">
+                          <div className="mt-6">
                             <input
                               id="floor-area-slider"
                               type="range"
@@ -691,7 +646,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                               onChange={(e) => updateField('floorArea', Number(e.target.value))}
                               className="arch-slider"
                             />
-                            <div className="mt-2.5 flex justify-between font-mono text-[10px] text-[#71717A]">
+                            <div className="mt-3 flex justify-between text-[10px] tracking-[0.1em] text-[#7B7973]">
                               <span>50 m²</span>
                               <span>250 m²</span>
                               <span>500 m²</span>
@@ -702,13 +657,13 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                         </div>
                       </div>
 
-                      {/* Right Column: Budget Bracket & Start Window */}
-                      <div className="space-y-7">
+                      {/* Right Column */}
+                      <div className="space-y-8">
                         <div>
-                          <span className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase">
+                          <span className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase">
                             Target Construction Budget
                           </span>
-                          <div className="mt-2.5 grid grid-cols-2 gap-3">
+                          <div className="mt-3 grid grid-cols-2 gap-3">
                             {BUDGET_BRACKETS.map((bracket) => {
                               const active = formData.budget === bracket
                               return (
@@ -716,14 +671,14 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                                   key={bracket}
                                   type="button"
                                   onClick={() => updateField('budget', bracket)}
-                                  className={`flex items-center justify-between border px-4 py-3.5 text-left text-xs font-medium transition-all cursor-pointer sm:text-sm ${
+                                  className={`flex items-center justify-between border px-4 py-4 text-left text-sm transition-all cursor-pointer ${
                                     active
-                                      ? 'border-[#9A5B3A] bg-white text-[#18181B] shadow-sm ring-1 ring-[#9A5B3A]/30'
-                                      : 'border-[#E4E2DC] bg-white/65 text-[#52525B] hover:border-[#18181B]/40 hover:bg-white'
+                                      ? 'border-[#141413] bg-[#141413] text-[#F6F4EF]'
+                                      : 'border-[#DEDAD0] bg-white/70 text-[#575652] hover:border-[#141413]/50'
                                   }`}
                                 >
-                                  <span>{bracket}</span>
-                                  {active && <Check className="h-3.5 w-3.5 text-[#9A5B3A]" />}
+                                  <span className="font-editorial text-lg">{bracket}</span>
+                                  {active && <Check className="h-3.5 w-3.5 text-[#8E5434]" />}
                                 </button>
                               )
                             })}
@@ -731,10 +686,10 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                         </div>
 
                         <div>
-                          <span className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase">
+                          <span className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase">
                             Target Start Window
                           </span>
-                          <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                             {START_WINDOWS.map((windowOpt) => {
                               const active = formData.startWindow === windowOpt
                               return (
@@ -742,14 +697,14 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                                   key={windowOpt}
                                   type="button"
                                   onClick={() => updateField('startWindow', windowOpt)}
-                                  className={`flex items-center justify-between border px-4 py-3 text-left text-xs font-medium transition-all cursor-pointer ${
+                                  className={`flex items-center justify-between border px-4 py-3.5 text-left text-xs transition-all cursor-pointer ${
                                     active
-                                      ? 'border-[#18181B] bg-[#18181B] text-[#F7F6F2]'
-                                      : 'border-[#E4E2DC] bg-white/65 text-[#52525B] hover:border-[#18181B]/40 hover:bg-white'
+                                      ? 'border-[#141413] bg-white font-medium text-[#141413]'
+                                      : 'border-[#DEDAD0] bg-white/50 text-[#575652] hover:border-[#141413]/40'
                                   }`}
                                 >
                                   <span>{windowOpt}</span>
-                                  {active && <Check className="h-3.5 w-3.5 text-[#9A5B3A]" />}
+                                  {active && <span className="h-2 w-2 rounded-full bg-[#8E5434]" />}
                                 </button>
                               )
                             })}
@@ -758,12 +713,11 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                       </div>
                     </div>
 
-                    {/* Footer Controls */}
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E2DC] pt-6">
+                    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#DEDAD0] pt-7">
                       <button
                         type="button"
                         onClick={() => setCurrentStep(1)}
-                        className="inline-flex items-center gap-2 border border-[#E4E2DC] bg-white px-5 py-3 text-xs font-medium tracking-[0.14em] text-[#18181B] uppercase transition-colors hover:border-[#18181B] cursor-pointer"
+                        className="inline-flex items-center gap-2 border border-[#DEDAD0] bg-white px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-[#141413] uppercase transition-colors hover:border-[#141413] cursor-pointer"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" />
                         <span>Back</span>
@@ -774,200 +728,161 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                         onClick={() => {
                           if (validateStep2()) setCurrentStep(3)
                         }}
-                        className="inline-flex items-center gap-2 bg-[#18181B] px-6 py-3 text-xs font-medium tracking-[0.14em] text-[#F7F6F2] uppercase transition-colors hover:bg-[#9A5B3A] cursor-pointer"
+                        className="inline-flex items-center gap-2.5 bg-[#141413] px-7 py-3.5 text-[11px] font-medium tracking-[0.18em] text-[#F6F4EF] uppercase transition-colors hover:bg-[#8E5434] cursor-pointer"
                       >
-                        <span>Review Brief &amp; Book</span>
+                        <span>Review Dossier &amp; Book</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </div>
                 )}
 
-                {/* STEP 3: CONSULTATION BOOKING & SUMMARY */}
+                {/* STEP 3 */}
                 {currentStep === 3 && (
                   <form onSubmit={handleSubmit} noValidate className="animate-fade-slide-up">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                      <div>
-                        <h3 className="font-display text-xl font-normal text-[#18181B] sm:text-2xl">
-                          Review your Project Brief Summary &amp; book your consultation
-                        </h3>
-                        <p className="mt-1 text-xs text-[#52525B] sm:text-sm">
-                          Confirm your consultation format and time slot—we respond to all enquiries
-                          within 24 hours.
-                        </p>
-                      </div>
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#71717A] uppercase">
-                        3 of 3 • Summary &amp; Booking
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h3 className="font-editorial text-2xl font-normal text-[#141413] sm:text-3xl">
+                        Project Brief Summary &amp; consultation appointment
+                      </h3>
+                      <span className="text-[10px] tracking-[0.2em] text-[#7B7973] uppercase">
+                        Stage III of III
                       </span>
                     </div>
 
-                    <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                      {/* Auto-Generated Project Brief Summary Card */}
+                    <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+                      {/* Auto-Generated Project Brief Summary */}
                       <div className="lg:col-span-5">
-                        <div className="border border-[#18181B]/15 bg-white p-6">
-                          <div className="flex items-center justify-between border-b border-[#E4E2DC] pb-4">
+                        <div className="border border-[#DEDAD0] bg-white p-7">
+                          <div className="flex items-baseline justify-between border-b border-[#DEDAD0] pb-4">
                             <div>
-                              <p className="font-mono text-[10px] tracking-[0.2em] text-[#9A5B3A] uppercase">
+                              <p className="text-[10px] tracking-[0.22em] text-[#8E5434] uppercase">
                                 Project Brief Summary
                               </p>
-                              <h4 className="mt-1 font-display text-lg font-medium text-[#18181B]">
+                              <h4 className="mt-1 font-editorial text-2xl text-[#141413]">
                                 {formData.typology}
                               </h4>
                             </div>
                             <button
                               type="button"
                               onClick={() => setCurrentStep(2)}
-                              className="font-mono text-[10px] tracking-[0.16em] text-[#52525B] uppercase underline underline-offset-4 hover:text-[#18181B] cursor-pointer"
+                              className="text-[10px] tracking-[0.18em] text-[#7B7973] uppercase underline underline-offset-4 hover:text-[#141413] cursor-pointer"
                             >
-                              Edit Scope
+                              Edit
                             </button>
                           </div>
 
                           <dl className="mt-5 space-y-3.5 text-xs">
-                            <div className="flex items-start justify-between gap-4 border-b border-[#E4E2DC]/60 pb-2.5">
-                              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                Deliverables
-                              </dt>
-                              <dd className="text-right font-medium text-[#18181B]">
+                            <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/60 pb-2.5">
+                              <dt className="text-[#7B7973]">Deliverables</dt>
+                              <dd className="text-right font-medium text-[#141413]">
                                 {formData.services.join(', ')}
                               </dd>
                             </div>
-
-                            <div className="flex items-start justify-between gap-4 border-b border-[#E4E2DC]/60 pb-2.5">
-                              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                UK Location
-                              </dt>
-                              <dd className="text-right font-medium text-[#18181B]">
+                            <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/60 pb-2.5">
+                              <dt className="text-[#7B7973]">UK Location</dt>
+                              <dd className="text-right font-medium text-[#141413]">
                                 {formData.location}
                               </dd>
                             </div>
-
-                            <div className="flex items-start justify-between gap-4 border-b border-[#E4E2DC]/60 pb-2.5">
-                              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                Floor Area
-                              </dt>
-                              <dd className="text-right font-medium text-[#18181B]">
+                            <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/60 pb-2.5">
+                              <dt className="text-[#7B7973]">Floor Area</dt>
+                              <dd className="text-right font-medium text-[#141413]">
                                 {formattedArea}
                               </dd>
                             </div>
-
-                            <div className="flex items-start justify-between gap-4 border-b border-[#E4E2DC]/60 pb-2.5">
-                              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                Budget Bracket
-                              </dt>
-                              <dd className="text-right font-medium text-[#18181B]">
+                            <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/60 pb-2.5">
+                              <dt className="text-[#7B7973]">Target Budget</dt>
+                              <dd className="text-right font-medium text-[#141413]">
                                 {formData.budget}
                               </dd>
                             </div>
-
-                            <div className="flex items-start justify-between gap-4 border-b border-[#E4E2DC]/60 pb-2.5">
-                              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                Start Window
-                              </dt>
-                              <dd className="text-right font-medium text-[#18181B]">
+                            <div className="flex justify-between gap-4 border-b border-[#DEDAD0]/60 pb-2.5">
+                              <dt className="text-[#7B7973]">Start Window</dt>
+                              <dd className="text-right font-medium text-[#141413]">
                                 {formData.startWindow}
                               </dd>
                             </div>
-
-                            {formData.referenceLabel && (
-                              <div className="flex items-start justify-between gap-4 border-b border-[#E4E2DC]/60 pb-2.5">
-                                <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                  Reference
-                                </dt>
-                                <dd className="text-right font-medium text-[#9A5B3A]">
-                                  {formData.referenceLabel}
-                                </dd>
-                              </div>
-                            )}
-
-                            <div className="flex items-start justify-between gap-4 pt-1">
-                              <dt className="font-mono text-[10px] tracking-[0.14em] text-[#71717A] uppercase">
-                                Session Format
-                              </dt>
-                              <dd className="text-right font-medium text-[#9A5B3A]">
+                            <div className="flex justify-between gap-4 pt-1">
+                              <dt className="text-[#7B7973]">Consultation</dt>
+                              <dd className="text-right font-medium text-[#8E5434]">
                                 {formData.consultationType}
                               </dd>
                             </div>
                           </dl>
 
-                          <div className="mt-5 border-t border-[#E4E2DC] pt-4 text-[11px] leading-relaxed text-[#71717A]">
-                            Need urgent advice? Call us directly on{' '}
+                          <p className="mt-6 border-t border-[#DEDAD0] pt-4 text-[11px] font-light text-[#7B7973]">
+                            Prefer to speak directly? Call{' '}
                             <a
                               href={STUDIO_INFO.phoneHref}
-                              className="font-mono font-medium text-[#18181B] underline"
+                              className="text-[#141413] underline underline-offset-4"
                             >
                               {STUDIO_INFO.phoneDisplay}
                             </a>
                             .
-                          </div>
+                          </p>
                         </div>
                       </div>
 
-                      {/* Consultation Type, Date/Time & Contact Form */}
-                      <div className="space-y-6 lg:col-span-7">
+                      {/* Appointment & Contact */}
+                      <div className="space-y-7 lg:col-span-7">
                         <div>
-                          <span className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase">
-                            Preferred Consultation Format
+                          <span className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase">
+                            Consultation Format
                           </span>
-                          <div className="mt-2.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             {CONSULTATION_TYPES.map((type) => {
                               const active = formData.consultationType === type.id
-                              const Icon = type.id.includes('Discovery') ? Video : Footprints
                               return (
                                 <button
                                   key={type.id}
                                   type="button"
                                   onClick={() => updateField('consultationType', type.id)}
-                                  className={`flex flex-col justify-between border p-4 text-left transition-all cursor-pointer ${
+                                  className={`border p-5 text-left transition-all cursor-pointer ${
                                     active
-                                      ? 'border-[#9A5B3A] bg-white shadow-sm ring-1 ring-[#9A5B3A]/25'
-                                      : 'border-[#E4E2DC] bg-white/65 hover:border-[#18181B]/40 hover:bg-white'
+                                      ? 'border-[#141413] bg-white'
+                                      : 'border-[#DEDAD0] bg-white/50 hover:border-[#141413]/40'
                                   }`}
                                 >
-                                  <div>
-                                    <div className="flex items-center justify-between gap-2">
-                                      <Icon
-                                        className={`h-4 w-4 ${
-                                          active ? 'text-[#9A5B3A]' : 'text-[#52525B]'
-                                        }`}
-                                      />
-                                      <span className="font-mono text-[9px] tracking-[0.14em] text-[#71717A] uppercase">
-                                        {type.badge}
-                                      </span>
-                                    </div>
-                                    <p className="mt-3 text-sm font-medium text-[#18181B]">
-                                      {type.title}
-                                    </p>
-                                    <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                                      {type.description}
-                                    </p>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-[10px] tracking-[0.16em] text-[#8E5434] uppercase">
+                                      {type.badge}
+                                    </span>
+                                    <span
+                                      className={`h-2 w-2 rounded-full ${
+                                        active ? 'bg-[#8E5434]' : 'bg-[#DEDAD0]'
+                                      }`}
+                                    />
                                   </div>
+                                  <p className="mt-3 font-editorial text-xl text-[#141413]">
+                                    {type.title}
+                                  </p>
+                                  <p className="mt-1.5 text-xs font-light leading-relaxed text-[#575652]">
+                                    {type.description}
+                                  </p>
                                 </button>
                               )
                             })}
                           </div>
                         </div>
 
-                        {/* Date & Time Slot */}
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                           <div>
                             <label
                               htmlFor="preferred-date"
-                              className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                              className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                             >
-                              <Calendar className="h-3.5 w-3.5 text-[#9A5B3A]" />
-                              <span>Preferred Date</span>
+                              Preferred Date
                             </label>
-                            <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            <div className="mt-3 flex flex-wrap gap-1.5">
                               {upcomingDates.slice(0, 3).map((day) => (
                                 <button
                                   key={day.iso}
                                   type="button"
                                   onClick={() => updateField('preferredDate', day.iso)}
-                                  className={`border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                                  className={`border px-3 py-1.5 text-xs transition-colors cursor-pointer ${
                                     formData.preferredDate === day.iso
-                                      ? 'border-[#18181B] bg-[#18181B] text-[#F7F6F2]'
-                                      : 'border-[#E4E2DC] bg-white text-[#52525B] hover:border-[#18181B]/40'
+                                      ? 'border-[#141413] bg-[#141413] text-[#F6F4EF]'
+                                      : 'border-[#DEDAD0] bg-white text-[#575652] hover:border-[#141413]/40'
                                   }`}
                                 >
                                   {day.label}
@@ -979,10 +894,10 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                               type="date"
                               value={formData.preferredDate}
                               onChange={(e) => updateField('preferredDate', e.target.value)}
-                              className={`mt-2 w-full border bg-white px-3.5 py-2 text-xs text-[#18181B] focus:outline-none ${
+                              className={`mt-2.5 w-full border bg-white px-3.5 py-2.5 text-xs text-[#141413] focus:outline-none ${
                                 errors.preferredDate
                                   ? 'border-red-600'
-                                  : 'border-[#E4E2DC] focus:border-[#9A5B3A]'
+                                  : 'border-[#DEDAD0] focus:border-[#141413]'
                               }`}
                             />
                             {errors.preferredDate && (
@@ -991,11 +906,10 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                           </div>
 
                           <div>
-                            <span className="flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase">
-                              <Clock className="h-3.5 w-3.5 text-[#9A5B3A]" />
-                              <span>Preferred Time (UK)</span>
+                            <span className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase">
+                              Preferred Time (UK)
                             </span>
-                            <div className="mt-2.5 grid grid-cols-2 gap-2">
+                            <div className="mt-3 grid grid-cols-2 gap-2">
                               {TIME_SLOTS.map((slot) => {
                                 const active = formData.preferredTime === slot
                                 return (
@@ -1003,10 +917,10 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                                     key={slot}
                                     type="button"
                                     onClick={() => updateField('preferredTime', slot)}
-                                    className={`border px-3 py-2.5 font-mono text-xs transition-colors cursor-pointer ${
+                                    className={`border px-3 py-2.5 text-xs tracking-[0.06em] transition-colors cursor-pointer ${
                                       active
-                                        ? 'border-[#9A5B3A] bg-[#9A5B3A] text-white'
-                                        : 'border-[#E4E2DC] bg-white text-[#52525B] hover:border-[#18181B]/40'
+                                        ? 'border-[#141413] bg-[#141413] text-[#F6F4EF]'
+                                        : 'border-[#DEDAD0] bg-white text-[#575652] hover:border-[#141413]/40'
                                     }`}
                                   >
                                     {slot}
@@ -1017,25 +931,24 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                           </div>
                         </div>
 
-                        {/* Name, Email & Phone */}
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                           <div>
                             <label
                               htmlFor="client-name"
-                              className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                              className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                             >
-                              Your Name
+                              Full Name
                             </label>
                             <input
                               id="client-name"
                               type="text"
                               value={formData.name}
                               onChange={(e) => updateField('name', e.target.value)}
-                              placeholder="e.g., Eleanor Vance"
-                              className={`mt-2 w-full border bg-white px-3.5 py-3 text-sm text-[#18181B] placeholder:text-[#71717A]/70 focus:outline-none ${
+                              placeholder="Eleanor Vance"
+                              className={`mt-2 w-full border-b bg-transparent px-0 py-2.5 text-sm text-[#141413] placeholder:text-[#7B7973]/60 focus:outline-none ${
                                 errors.name
-                                  ? 'border-red-600 focus:border-red-600'
-                                  : 'border-[#E4E2DC] focus:border-[#9A5B3A]'
+                                  ? 'border-red-600'
+                                  : 'border-[#CFCAC0] focus:border-[#141413]'
                               }`}
                             />
                             {errors.name && (
@@ -1046,7 +959,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                           <div>
                             <label
                               htmlFor="client-email"
-                              className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                              className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                             >
                               Email Address
                             </label>
@@ -1056,10 +969,10 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                               value={formData.email}
                               onChange={(e) => updateField('email', e.target.value)}
                               placeholder="eleanor@example.co.uk"
-                              className={`mt-2 w-full border bg-white px-3.5 py-3 text-sm text-[#18181B] placeholder:text-[#71717A]/70 focus:outline-none ${
+                              className={`mt-2 w-full border-b bg-transparent px-0 py-2.5 text-sm text-[#141413] placeholder:text-[#7B7973]/60 focus:outline-none ${
                                 errors.email
-                                  ? 'border-red-600 focus:border-red-600'
-                                  : 'border-[#E4E2DC] focus:border-[#9A5B3A]'
+                                  ? 'border-red-600'
+                                  : 'border-[#CFCAC0] focus:border-[#141413]'
                               }`}
                             />
                             {errors.email && (
@@ -1070,9 +983,9 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                           <div>
                             <label
                               htmlFor="client-phone"
-                              className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                              className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                             >
-                              Phone (Optional)
+                              Telephone (Optional)
                             </label>
                             <input
                               id="client-phone"
@@ -1080,37 +993,35 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
                               value={formData.phone}
                               onChange={(e) => updateField('phone', e.target.value)}
                               placeholder="07xxx xxxxxx"
-                              className="mt-2 w-full border border-[#E4E2DC] bg-white px-3.5 py-3 text-sm text-[#18181B] placeholder:text-[#71717A]/70 focus:border-[#9A5B3A] focus:outline-none"
+                              className="mt-2 w-full border-b border-[#CFCAC0] bg-transparent px-0 py-2.5 text-sm text-[#141413] placeholder:text-[#7B7973]/60 focus:border-[#141413] focus:outline-none"
                             />
                           </div>
                         </div>
 
-                        {/* Optional Notes */}
                         <div>
                           <label
                             htmlFor="client-notes"
-                            className="block font-mono text-[11px] font-medium tracking-[0.18em] text-[#18181B] uppercase"
+                            className="block text-[10px] font-medium tracking-[0.2em] text-[#141413] uppercase"
                           >
-                            Site Context or Planning Questions (Optional)
+                            Site Context or Aspirations (Optional)
                           </label>
                           <textarea
                             id="client-notes"
                             rows={2}
                             value={formData.notes}
                             onChange={(e) => updateField('notes', e.target.value)}
-                            placeholder="Listed building status, HMO licensing, permitted development query, or spatial goals..."
-                            className="mt-2 w-full resize-none border border-[#E4E2DC] bg-white px-4 py-2.5 text-sm text-[#18181B] placeholder:text-[#71717A]/70 focus:border-[#9A5B3A] focus:outline-none"
+                            placeholder="Listed building status, HMO licensing, permitted development query, or design notes..."
+                            className="mt-2 w-full resize-none border-b border-[#CFCAC0] bg-transparent px-0 py-2 text-sm text-[#141413] placeholder:text-[#7B7973]/60 focus:border-[#141413] focus:outline-none"
                           />
                         </div>
                       </div>
                     </div>
 
-                    {/* Footer Submit Bar */}
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E2DC] pt-6">
+                    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#DEDAD0] pt-7">
                       <button
                         type="button"
                         onClick={() => setCurrentStep(2)}
-                        className="inline-flex items-center gap-2 border border-[#E4E2DC] bg-white px-5 py-3 text-xs font-medium tracking-[0.14em] text-[#18181B] uppercase transition-colors hover:border-[#18181B] cursor-pointer"
+                        className="inline-flex items-center gap-2 border border-[#DEDAD0] bg-white px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-[#141413] uppercase transition-colors hover:border-[#141413] cursor-pointer"
                       >
                         <ArrowLeft className="h-3.5 w-3.5" />
                         <span>Back</span>
@@ -1118,7 +1029,7 @@ export function ConsultationFlow({ prefilledProject, prefilledPackage, onClearPr
 
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-2 bg-[#9A5B3A] px-7 py-3.5 text-xs font-medium tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#7E482C] cursor-pointer"
+                        className="inline-flex items-center gap-2.5 bg-[#8E5434] px-7 py-3.5 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#6E3F25] cursor-pointer"
                       >
                         <span>Confirm Consultation &amp; Generate Brief</span>
                         <ArrowRight className="h-3.5 w-3.5" />
